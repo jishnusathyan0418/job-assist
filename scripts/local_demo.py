@@ -150,6 +150,7 @@ def start():
 
     origin = dotenv_values(ROOT / ".env").get("APP_ORIGIN", "http://localhost:8000")
     port = urlsplit(origin).port or 8000
+    LOCAL.mkdir(exist_ok=True)
     start_database()
     with socket.socket() as sock:
         if sock.connect_ex(("127.0.0.1", port)) == 0:

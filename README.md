@@ -4,7 +4,7 @@ A private job-search workspace with signup, resume review, supported live job di
 
 ## Open it on this computer
 
-Open **http://localhost:8080/app**. Select **Create account**, enter your name/email and a password of at least 12 characters, and save the recovery code. Old owner-demo credentials do not authenticate personal accounts. New accounts start empty; earlier fictional rows are preserved but hidden.
+Open **http://localhost:8081/app**. Select **Create account**, enter your name/email and a password of at least 12 characters, and save the recovery code. Old owner-demo credentials do not authenticate personal accounts. New accounts start empty; earlier fictional rows are preserved but hidden.
 
 To start the prepared local app in PowerShell:
 
@@ -12,7 +12,7 @@ To start the prepared local app in PowerShell:
 .\.venv\Scripts\python.exe scripts/local_demo.py start
 ```
 
-The historical helper filename is retained. The product uses the separate PostgreSQL instance at 127.0.0.1:55432. It does not alter the original learning database or the existing service on port 8000. The root `.env` configures port 8080 on this computer.
+The historical helper filename is retained. The product uses the separate PostgreSQL instance at 127.0.0.1:55432. It does not alter the original learning database or the existing service on port 8000. The root `.env` configures port 8081 on this computer.
 On Windows, the PostgreSQL data directory is `%LOCALAPPDATA%\Jobspace\pgdata`, outside the project folder. This keeps database files off cloud-synced drives.
 
 ## Use the five features
@@ -63,6 +63,8 @@ GROQ_ZERO_DATA_RETENTION_CONFIRMED=true
 
 Before enabling the last setting, turn on Zero Data Retention in your Groq account. The application cannot verify that provider-side setting; the environment flag records your confirmation and prevents the feature from running unless set. The page asks for consent and price confirmation on each draft. No model is selected by default: check the current price and availability in your Groq account before setting `GROQ_MODEL`. The app cannot guarantee free usage or enforce a provider spending limit. Groq's current model pages can list per-token prices. Groq documents that inference data is not retained by default, may be logged for reliability or abuse investigations unless ZDR is enabled, and retained data is stored in the US. Review Groq's current [data handling documentation](https://console.groq.com/docs/your-data), [model pricing](https://console.groq.com/docs/models), and terms before sending personal information. Model availability, pricing, and account limits can change.
 
+Resume drafts use strict JSON-schema output for Groq models that support it, including `openai/gpt-oss-20b`; other configured models use JSON-object mode. The response is limited to 7,000 completion tokens. If the provider reports that the output hit this limit, shorten the resume or job description and retry.
+
 To list model IDs available to your API key, first put the key in the root `.env`, then run this from the project root in PowerShell. This reads the key directly from `.env`, checks for an empty value, and never prints it:
 
 ```powershell
@@ -105,7 +107,8 @@ The Dockerfile builds the frontend and runs the API as an unprivileged OS user. 
 3. Push source to your repository, excluding `.env`, `.local`, `.venv`, node_modules and private files. Create the Render Blueprint service using `render.yaml`.
 4. Set `DATABASE_URL`, the exact provider-generated HTTPS `APP_ORIGIN`, and optional source credentials. Keep `COOKIE_SECURE=true`. No OWNER_EMAIL or OWNER_PASSWORD_HASH is needed. Users register through the UI.
 5. Keep `RUN_MIGRATIONS=false` after explicit migration. Optional startup migration requires `RUN_MIGRATIONS=true`, `MIGRATION_DATABASE_URL`, and runtime grants/default privileges; it never seeds data. Remove the privileged migration secret from runtime when not needed.
-6. Deploy and verify `/health/ready`, signup, login, resume review, live discovery, private records and Excel download. Use test accounts for verification and do not submit an employer application just to test the app.
+6. Set `TRACEFORGE_API_KEY` and `TRACEFORGE_ENDPOINT` in Render if you want unhandled FastAPI request errors sent to TraceForge. The endpoint must be publicly reachable from Render; `localhost` only works for local development.
+7. Deploy and verify `/health/ready`, signup, login, resume review, live discovery, private records and Excel download. Use test accounts for verification and do not submit an employer application just to test the app.
 
 Render's free service sleeps after inactivity, so open it before presenting. Resumes are stored in PostgreSQL rather than the container filesystem. Free quotas are limited; monitor usage and configure database backups/retention before inviting a large audience. No paid resources are enabled automatically.
 

@@ -17,3 +17,9 @@ services:
         value: "cloudflare,mongodb,databricks,stripe"
       - key: RUN_MIGRATIONS
         value: "false"
+      - key: ENVIRONMENT
+        value: production
+      - key: TRACEFORGE_API_KEY
+        sync: false
+      - key: TRACEFORGE_ENDPOINT
+        sync: false
