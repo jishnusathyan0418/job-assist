@@ -136,6 +136,8 @@ python -m pytest tests -q
 
 Each database test creates and drops only its own randomly named database. Browser tests use `python scripts/test_e2e.py`, which reads the migration connection from root `.env`, creates an isolated database and uses installed Chrome. The browser-only provider fixture is in `tests/browser_app.py`; it is not included in the Docker image. Live provider connectivity is checked separately, without sending applications. See `VERIFICATION.md` for actual results and remaining deployment checks.
 
+To manually send a TraceForge test event from the project root, configure `TRACEFORGE_API_KEY` and `TRACEFORGE_ENDPOINT` in `.env`, then run `.\.venv\Scripts\python.exe scripts\traceforge_smoke.py`.
+
 ## Later milestone: owner/admin dashboard
 
 Deferred at the user's request: add an explicit owner/admin role, registered-user counts, account management and platform-wide statistics. Current personal accounts have equal permissions. This milestone is not implemented.
