@@ -59,6 +59,20 @@ def mock_http(monkeypatch, handler):
     return client
 
 
+def test_adzuna_source_status_matches_credentials(monkeypatch):
+    monkeypatch.delenv("ADZUNA_APP_ID", raising=False)
+    monkeypatch.delenv("ADZUNA_APP_KEY", raising=False)
+    source = next(item for item in discovery.source_options() if item["id"] == "adzuna")
+    assert source["available"] is False
+    assert source["coverage"] == "Requires server-side Adzuna credentials"
+
+    monkeypatch.setenv("ADZUNA_APP_ID", "test-id")
+    monkeypatch.setenv("ADZUNA_APP_KEY", "test-key")
+    source = next(item for item in discovery.source_options() if item["id"] == "adzuna")
+    assert source["available"] is True
+    assert source["coverage"] == "Adzuna API credentials configured"
+
+
 def test_retries_transient_failure_and_preserves_rate_limit(monkeypatch):
     calls = []
 

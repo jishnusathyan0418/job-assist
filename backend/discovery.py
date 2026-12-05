@@ -153,6 +153,9 @@ def ashby_boards():
 
 
 def source_options():
+    adzuna_available = bool(
+        os.getenv("ADZUNA_APP_ID") and os.getenv("ADZUNA_APP_KEY")
+    )
     return [
         {
             "id": "all",
@@ -181,10 +184,12 @@ def source_options():
         {
             "id": "adzuna",
             "name": "Adzuna",
-            "available": bool(
-                os.getenv("ADZUNA_APP_ID") and os.getenv("ADZUNA_APP_KEY")
+            "available": adzuna_available,
+            "coverage": (
+                "Adzuna API credentials configured"
+                if adzuna_available
+                else "Requires server-side Adzuna credentials"
             ),
-            "coverage": "Requires server-side Adzuna credentials",
         },
     ]
 
