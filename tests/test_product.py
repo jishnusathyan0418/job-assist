@@ -54,6 +54,13 @@ def product(database):
         yield client, app, engine
 
 
+def test_render_external_url_is_used_when_app_origin_is_blank(monkeypatch):
+    monkeypatch.setenv("APP_ORIGIN", "")
+    monkeypatch.setenv("RENDER_EXTERNAL_URL", "https://jobspace.onrender.com")
+    monkeypatch.setenv("COOKIE_SECURE", "true")
+    assert get_settings().origin == "https://jobspace.onrender.com"
+
+
 def test_app_entrypoint_is_not_cached():
     engine = create_engine("sqlite://")
     app = create_app(replace(get_settings(), database_url="sqlite://"), engine)

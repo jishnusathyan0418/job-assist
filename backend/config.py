@@ -53,7 +53,11 @@ def _groq_setting(name: str) -> str:
 
 
 def get_settings() -> Settings:
-    origin = os.getenv("APP_ORIGIN", "http://localhost:8000").rstrip("/")
+    origin = (
+        os.getenv("APP_ORIGIN")
+        or os.getenv("RENDER_EXTERNAL_URL")
+        or "http://localhost:8000"
+    ).rstrip("/")
     secure = os.getenv("COOKIE_SECURE", "true").lower() == "true"
     if not secure and not origin.startswith(("http://localhost:", "http://127.0.0.1:")):
         raise RuntimeError(
