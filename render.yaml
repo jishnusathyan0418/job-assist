@@ -2,6 +2,7 @@ services:
   - type: web
     name: jobspace
     runtime: docker
+    branch: master
     plan: free
     healthCheckPath: /health/ready
     envVars:
